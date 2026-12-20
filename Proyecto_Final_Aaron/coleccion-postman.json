@@ -1,0 +1,255 @@
+{
+  "info": {
+    "name": "TiendaYa - Proyecto Final - Aaron Robles",
+    "description": "Pruebas de la API educativa JSONPlaceholder (separada de TiendaYa); las mutaciones son simuladas y no persisten.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://jsonplaceholder.typicode.com",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Listar usuarios",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Devuelve diez usuarios\", () => pm.expect(pm.response.json()).to.be.an(\"array\").with.lengthOf(10));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/users"
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Consultar usuario 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"ID de usuario correcto\", () => pm.expect(pm.response.json().id).to.eql(1));",
+              "pm.test(\"Tiene un correo\", () => pm.expect(pm.response.json().email).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/users/1"
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Usuario inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/users/999"
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Crear publicación simulada",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Título devuelto\", () => pm.expect(pm.response.json().title).to.eql(\"Proyecto final Aaron\"));",
+              "pm.test(\"ID generado\", () => pm.expect(pm.response.json().id).to.eql(101));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Proyecto final Aaron\",\n  \"body\": \"Prueba de calidad de software\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/posts"
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Consultar publicación simulada",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/posts/101"
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Filtrar posts por userId=1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Diez publicaciones del usuario 1\", () => { const data=pm.response.json(); pm.expect(data).to.be.an(\"array\").with.lengthOf(10); data.forEach(p=>pm.expect(p.userId).to.eql(1)); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/posts?userId=1"
+      },
+      "response": []
+    },
+    {
+      "name": "07 - Actualizar publicación 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Título actualizado\", () => pm.expect(pm.response.json().title).to.eql(\"Título editado Aaron\"));",
+              "pm.test(\"ID preservado\", () => pm.expect(pm.response.json().id).to.eql(1));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"title\": \"Título editado Aaron\",\n  \"body\": \"Contenido modificado\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "response": []
+    },
+    {
+      "name": "08 - Eliminar publicación 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Respuesta vacía\", () => pm.expect(pm.response.json()).to.deep.eql({}));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "response": []
+    },
+    {
+      "name": "09 - Comprobar latitud del usuario",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Latitud numérica dentro del rango\", () => { const lat=pm.response.json().address.geo.lat; pm.expect(lat).to.be.a(\"string\").and.not.empty; pm.expect(Number(lat)).to.be.within(-90,90); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/users/1"
+      },
+      "response": []
+    },
+    {
+      "name": "10 - Verificar eliminación simulada",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"El post sigue disponible\", () => pm.expect(pm.response.json().id).to.eql(1));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/posts/1"
+      },
+      "response": []
+    }
+  ]
+}

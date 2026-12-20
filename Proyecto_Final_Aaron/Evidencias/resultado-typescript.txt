@@ -1,0 +1,14 @@
+Nombre Aaron | Esperado: true | Obtenido: true | PASA
+Nombre María José | Esperado: true | Obtenido: true | PASA
+Nombre Aaron123 | Esperado: false | Obtenido: false | PASA
+Nombre (vacío) | Esperado: false | Obtenido: false | PASA
+Correo ana@correo.com | Esperado: true | Obtenido: true | PASA
+Correo anacorreo.com | Esperado: false | Obtenido: false | PASA
+Correo ana@@correo.com | Esperado: false | Obtenido: false | PASA
+Correo (vacío) | Esperado: false | Obtenido: false | PASA
+Teléfono 0991234567 | Esperado: true | Obtenido: true | PASA
+Teléfono 12345 | Esperado: false | Obtenido: false | PASA
+Teléfono 099ABC4567 | Esperado: false | Obtenido: false | PASA
+Teléfono (vacío) | Esperado: false | Obtenido: false | PASA
+Pruebas aprobadas: 12/12
+Pruebas fallidas: 0
