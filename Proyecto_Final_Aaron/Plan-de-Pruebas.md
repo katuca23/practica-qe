@@ -1,54 +1,147 @@
-# Plan de pruebas — TiendaYa
 
-**Responsable:** Aaron Robles · **Fecha:** 20 de diciembre de 2026
+# Plan de pruebas - TiendaYa
 
-## Objetivo
+**Responsable:** Aaron Robles  
+**Fecha de revisión:** 27/12/2026  
+**Proyecto:** Quality Engineering  
+**Aplicación:** https://tiendaya-omniqe.netlify.app/  
+**Rama:** proyectofinal_aaron
 
-Evaluar la calidad funcional de TiendaYa mediante validación de la interfaz, reglas de negocio, pruebas negativas, exploratorias, pruebas de API y validaciones automatizadas de campos. Documentar resultados reproducibles y mantener trazabilidad Jira–GitHub.
+## 1. Objetivo
 
-## Alcance
+Evaluar la calidad funcional de TiendaYa mediante el diseño y
+ejecución de casos de prueba, identificación de defectos,
+documentación de evidencias y automatización de validaciones
+con TypeScript.
 
-| Módulo | Qué se verificará |
+Adicionalmente, comprobar peticiones HTTP mediante Postman
+utilizando una API educativa independiente.
+
+## 2. Alcance
+
+| Módulo | Funcionalidades evaluadas |
 |---|---|
-| Catálogo | Productos, precios, textos y visualización. |
-| Búsqueda | Coincidencias, mayúsculas/minúsculas y ausencia de resultados. |
-| Carrito | Alta, eliminación, cantidad, precio, subtotal y contador. |
-| Promociones | Cupón OMNI10 y cálculo de descuento. |
-| Navegación | Acceso a términos y condiciones. |
-| Pago y contacto | Campos obligatorios y formatos inválidos mediante datos ficticios. |
-| API de práctica | JSONPlaceholder: GET, POST, PUT, DELETE; códigos HTTP y datos. |
-| Automatización | Nombre, correo y teléfono mediante TypeScript. |
+| Catálogo | Visualización de productos, precios y botones |
+| Búsqueda | Coincidencias, mayúsculas, minúsculas y búsquedas inexistentes |
+| Carrito | Agregar, eliminar, cantidad, precio, subtotal y contador |
+| Promociones | Aplicación y cálculo del cupón OMNI10 |
+| Navegación | Acceso a términos y condiciones |
+| Checkout | Campos obligatorios y formato del teléfono |
+| Contacto | Validación del correo electrónico |
+| TypeScript | Automatización de nombre, correo y teléfono |
+| Postman | Peticiones HTTP y aserciones en API educativa |
 
-Fuera del alcance: pagos y envíos reales (tienda ficticia); infraestructura, modificación de TiendaYa, carga, estrés y seguridad ofensiva, porque no forman parte de esta evaluación funcional.
+## 3. Fuera del alcance
 
-## Estrategia
+No se consideran dentro de este plan:
 
-Pruebas funcionales positivas, negativas y exploratorias; validaciones de límites y formatos; revisión de defectos; regresión cuando existan correcciones. Documentar precondición, pasos, esperado, obtenido, estado y evidencia.
+- Transacciones monetarias reales.
+- Procesamiento de tarjetas y pasarelas de pago.
+- Facturación electrónica.
+- Envíos, entregas y seguimiento de pedidos reales.
+- Gestión administrativa, usuarios, roles y permisos.
+- Acceso a la base de datos interna de TiendaYa.
+- Pruebas de carga, estrés y rendimiento.
+- Pruebas de penetración y auditorías de seguridad.
+- Compatibilidad exhaustiva entre dispositivos y navegadores.
+- Auditorías completas de accesibilidad.
+- Modificación y despliegue del código fuente de TiendaYa.
 
-## Ambiente y herramientas
+La API JSONPlaceholder es una API educativa independiente,
+no corresponde al backend de TiendaYa.
 
-- Sitio: https://tiendaya-omniqe.netlify.app/
-- Jira: TiendaYaOmni (TYO).
-- GitHub: katuca23/practica-qe, rama proyectofinal_aaron.
-- Navegador: Brave en Windows durante inspección; registrar versión al repetir pruebas.
-- Postman y JSONPlaceholder (API separada de TiendaYa).
-- TypeScript/Node.js; datos ficticios. No se usan datos personales ni se realizan transacciones reales.
+## 4. Estrategia de pruebas
 
-## Criterios de entrada y salida
+- Pruebas funcionales positivas.
+- Pruebas funcionales negativas.
+- Pruebas de reglas de negocio.
+- Pruebas de navegación.
+- Pruebas de validación de formularios.
+- Inspección visual y de usabilidad.
+- Pruebas unitarias automatizadas con TypeScript.
+- Pruebas de API mediante Postman.
+- Repruebas y regresión después de corregir defectos.
 
-Entrada: sitio y API accesibles, repositorio y Jira disponibles, entorno Node y Postman configurados.
-Salida: al menos 10 casos en Jira y repo, 5 bugs nuevos con evidencia, colección con tests, validaciones de 3 campos, README y PR para revisión por katuca23.
+## 5. Ambiente de pruebas
 
-## Riesgos y mitigación
+- Aplicación: TiendaYa.
+- Navegador: Brave.
+- Sistema operativo: Windows.
+- Gestión de defectos: Jira.
+- Control de versiones: Git y GitHub.
+- Editor de código: Visual Studio Code.
+- Automatización: TypeScript y Node.js.
+- API educativa: https://jsonplaceholder.typicode.com
+
+## 6. Criterios de entrada
+
+- Aplicación disponible.
+- Casos de prueba definidos.
+- Datos ficticios de prueba disponibles.
+- Acceso a Jira y GitHub.
+- Herramientas de ejecución instaladas.
+
+## 7. Criterios de salida
+
+- Casos diseñados y documentados.
+- Resultados esperados y obtenidos registrados.
+- Defectos identificados y asociados a sus casos.
+- Evidencias disponibles.
+- Validaciones automatizadas ejecutadas.
+- Casos pendientes identificados.
+- Documentación actualizada en GitHub.
+
+La finalización de la documentación no implica que todos
+los defectos de la aplicación estén solucionados.
+
+## 8. Gestión de defectos
+
+Cada defecto debe contener:
+
+- Identificador.
+- Título.
+- Módulo afectado.
+- Caso de prueba relacionado.
+- Ambiente.
+- Precondiciones.
+- Datos de prueba.
+- Pasos de reproducción.
+- Resultado actual.
+- Resultado esperado.
+- Severidad y prioridad.
+- Evidencia antes y después de reproducir el defecto.
+- Estado de la reprueba después de una corrección.
+
+## 9. Resultados
+
+| Indicador | Cantidad |
+|---|---:|
+| Casos funcionales diseñados | 14 |
+| Casos ejecutados | 12 |
+| Casos aprobados | 5 |
+| Casos fallidos | 7 |
+| Casos pendientes | 2 |
+| Defectos documentados en esta entrega | 6 |
+| Pruebas unitarias TypeScript | 24 |
+| Peticiones Postman | 10 |
+
+## 10. Riesgos y mitigaciones
 
 | Riesgo | Mitigación |
 |---|---|
-| Indisponibilidad | Registrar bloqueo y repetir. |
-| Error no reproducible | Documentar pasos y evidencias. |
-| Duplicidad | Revisar incidencias antes de crear. |
-| Conflictos Git | Trabajar solo en la rama personal; no modificar main. |
-| Datos reales | Utilizar datos ficticios. |
+| Aplicación no disponible | Registrar bloqueo y repetir prueba |
+| Duplicidad de defectos | Consultar incidencias existentes en Jira |
+| Evidencia insuficiente | Capturar el estado anterior y el resultado del fallo |
+| Datos residuales | Limpiar el carrito y los filtros antes de cada ejecución |
+| Conflictos Git | Trabajar exclusivamente en la carpeta y rama personal |
+| Confundir pruebas unitarias con pruebas web | Documentar sus resultados por separado |
 
-## Entregables
+## 11. Entregables
 
-Plan, casos, reporte de defectos con capturas, colección Postman, validaciones TypeScript y README. Los resultados pendientes deben actualizarse tras ejecutar las pruebas.
+- Plan-de-Pruebas.md
+- Casos-dePrueba.md
+- bugs-jira.md
+- coleccion-postman.json
+- validaciones.ts
+- Evidencias/
+- README.md
